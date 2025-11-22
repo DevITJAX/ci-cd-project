@@ -1,0 +1,24 @@
+echo apiVersion: tekton.dev/v1beta1> .tekton\tasks.yml
+echo kind: Task>> .tekton\tasks.yml
+echo metadata:>> .tekton\tasks.yml
+echo   name: cleanup-task>> .tekton\tasks.yml
+echo spec:>> .tekton\tasks.yml
+echo   steps:>> .tekton\tasks.yml
+echo     - name: cleanup>> .tekton\tasks.yml
+echo       image: alpine>> .tekton\tasks.yml
+echo       script: ^|>> .tekton\tasks.yml
+echo         echo "Cleaning workspace...">> .tekton\tasks.yml
+echo         rm -rf /workspace/source/tmp ^|^| true>> .tekton\tasks.yml
+echo.>> .tekton\tasks.yml
+echo --->> .tekton\tasks.yml
+echo apiVersion: tekton.dev/v1beta1>> .tekton\tasks.yml
+echo kind: Task>> .tekton\tasks.yml
+echo metadata:>> .tekton\tasks.yml
+echo   name: nose-test-task>> .tekton\tasks.yml
+echo spec:>> .tekton\tasks.yml
+echo   steps:>> .tekton\tasks.yml
+echo     - name: install-and-test>> .tekton\tasks.yml
+echo       image: python:3.10>> .tekton\tasks.yml
+echo       script: ^|>> .tekton\tasks.yml
+echo         pip install nose>> .tekton\tasks.yml
+echo         nosetests -v>> .tekton\tasks.yml
